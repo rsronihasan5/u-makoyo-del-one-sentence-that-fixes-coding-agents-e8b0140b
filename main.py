@@ -38,6 +38,13 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    # Read back and confirm the exact bytes landed: the whole entry
+    # is this one file, so a silent short write must fail loudly.
+    with open(path, "rb") as f:
+        written = f.read()
+    if written != text.encode("utf-8"):
+        print("entry.txt read-back mismatch", file=sys.stderr)
+        return 1
     return 0
 
 
